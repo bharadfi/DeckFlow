@@ -83,12 +83,12 @@ pub fn show(app: &mut SlideApp, ctx: &egui::Context) {
     let Some(mut d) = app.dialog.take() else { return };
     let mut open = true;
     let mut close = false;
-    let mut window = egui::Window::new(title(&d.id))
+    let mut window = egui::Window::new(crate::window_close::title(title(&d.id)))
         .id(egui::Id::unique(("dialog", d.id.clone())))
         .collapsible(false)
         .resizable(false)
-        .anchor(Align2::CENTER_CENTER, vec2(0.0, -40.0))
-        .open(&mut open);
+        .anchor(Align2::CENTER_CENTER, vec2(0.0, -40.0));
+    window = crate::window_close::window(ctx, window);
     // Two columns of colour rows plus Save must fit the first frame (Theme Colors), as must Save
     // in Theme Fonts. A later resize clips the buttons (the window size sticks) and clicks miss them.
     if d.id == "themeColors" {
@@ -96,7 +96,7 @@ pub fn show(app: &mut SlideApp, ctx: &egui::Context) {
     } else if d.id == "themeFonts" {
         window = window.default_size(vec2(460.0, 320.0)).min_width(420.0).min_height(300.0);
     }
-    window.show(ctx, |ui| {
+    let shown = window.show(ctx, |ui| {
         ui.set_min_width(match d.id.as_str() {
             "themeColors" => 700.0,
             "themeFonts" => 400.0,
@@ -109,6 +109,11 @@ pub fn show(app: &mut SlideApp, ctx: &egui::Context) {
         }
         close = body(app, ui, &mut d);
     });
+    if let Some(s) = &shown
+        && crate::window_close::show(ctx, &s.response)
+    {
+        open = false;
+    }
     let escape = crate::framework::escape_pressed(ctx);
     if open && !close && !escape {
         app.dialog = Some(d);

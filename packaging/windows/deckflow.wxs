@@ -14,9 +14,26 @@
     <Icon Id="DeckflowIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="DeckflowIcon.ico" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/bharadfi/DeckFlow" />
-    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/bharadfi/DeckFlow" />
     <Property Id="ARPHELPLINK" Value="https://github.com/bharadfi/DeckFlow/issues" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+
+    <!-- Installer UI (#198): WixUI_InstallDir is welcome, the install folder (with Browse), progress, then a finish page so
+         people can see the install worked and where it went. Its dialogs and bitmaps are WiX's own
+         (WixToolset.UI.wixext); package.ps1 builds the license RTF from LICENSE-MIT and
+         LICENSE-APACHE. The finish page offers to launch DeckFlow (ticked by default) through
+         WixShellExec (WixToolset.Util.wixext); silent installs (/qn) never show it. -->
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch DeckFlow" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <Property Id="WixShellExecTarget" Value="[#DeckflowExe]" />
+    <CustomAction Id="LaunchDeckflow" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixShellExec" Impersonate="yes" Return="ignore" />
+    <UI>
+      <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchDeckflow" Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
+    </UI>
 
     <StandardDirectory Id="ProgramFiles6432Folder">
       <Directory Id="CraftSuiteFolder" Name="FBH">
@@ -31,11 +48,6 @@
       <?endif?>
       <ComponentGroupRef Id="DeckflowFiles" />
     </Feature>
-  <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
-    <UI>
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" Condition="NOT Installed" />
-      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="NOT Installed" />
-    </UI>
   </Package>
 
   <Fragment>
@@ -90,6 +102,18 @@
 
         <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\deckflow.exe" Value="[#DeckflowExe]" Type="string" />
       <RegistryValue Root="HKMU" Key="Software\DeckFlow" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+      </Component>
+
+      <!-- Explorer thumbnails: a small DLL that asks deckcraft-cli to draw the first page. Registered under the
+           app's own ProgIds, so it applies only where DeckFlow opens the file, and never takes over an
+           extension. -->
+      <Component Id="DeckflowThumbnail">
+        <File Id="DeckflowThumbDll" Source="$(var.BinDir)\deckflow_thumb.dll" KeyPath="yes" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\CLSID\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}" Value="DeckFlow thumbnail handler" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\CLSID\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}" Name="DisableProcessIsolation" Value="1" Type="integer" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\CLSID\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}\InprocServer32" Value="[#DeckflowThumbDll]" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\CLSID\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}\InprocServer32" Name="ThreadingModel" Value="Apartment" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\DeckFlow.Presentation\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}" Value="{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}" Type="string" />
       </Component>
 
       <Component Id="DeckflowCli">

@@ -4,6 +4,11 @@
 
 ### Changed
 - One title bar: the window's title bar and the app's own title row are merged into a single row, orange-red like PowerPoint, with the document name shown once in the middle and the minimize, maximize and close buttons at the right. Set `DECKFLOW_TITLEBAR=system` to bring back the system title bar.
+- The Save / Don't Save / Cancel prompt and the other dialogs have an orange-red title bar with a small white title, like Office.
+- The Windows installer is the same for WordFlow, GridFlow and DeckFlow: welcome and licence, install folder, progress, then a finish page that can launch the app.
+
+### Added
+- Thumbnails: Explorer shows the first slide of presentations in file icons and previews (for files the app opens by default), and Linux file managers do too.
 
 ## 0.20.0
 

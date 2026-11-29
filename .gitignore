@@ -17,3 +17,5 @@ packaging/env.sh
 /.nightly-input
 /craft-i18n
 __pycache__/
+
+/crates/shell-thumb/target/
