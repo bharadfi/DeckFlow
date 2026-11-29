@@ -8,12 +8,14 @@
   "icon": "assets/app-icon/deckflow.ico",
   "localization": [],
   "extensions": [
-    "UI"
+    "UI",
+    "Util"
   ],
   "payloads": [
     "NOTICE",
     "deckcraft-cli.exe",
-    "deckflow.exe"
+    "deckflow.exe",
+    "deckflow_thumb.dll"
   ],
   "registry": [
     [
@@ -111,6 +113,36 @@
       "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\deckflow.exe",
       "",
       "[#DeckflowExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}",
+      "",
+      "DeckFlow thumbnail handler"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}",
+      "DisableProcessIsolation",
+      "#1"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}\\InprocServer32",
+      "",
+      "[#DeckflowThumbDll]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}\\InprocServer32",
+      "ThreadingModel",
+      "Apartment"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\DeckFlow.Presentation\\ShellEx\\{E357FCCD-A995-4576-B01F-234630154E96}",
+      "",
+      "{F9F3315B-C4D0-59EC-97CB-97BADFB6FA3E}"
     ]
   ],
   "mode": "dualScope"

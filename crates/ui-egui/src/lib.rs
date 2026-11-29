@@ -22,6 +22,7 @@ pub mod canvas;
 pub mod capture;
 pub mod control;
 pub mod dialogs;
+mod window_close;
 pub mod doc_window;
 pub mod eyedropper;
 pub mod flavor;

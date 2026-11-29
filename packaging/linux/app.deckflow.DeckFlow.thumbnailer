@@ -1,0 +1,5 @@
+[Thumbnailer Entry]
+# File managers (Files, Dolphin, Thunar, ...) run this to picture the first slide of a file.
+TryExec=deckcraft-cli
+Exec=deckcraft-cli render %i --slide 0 --scale 1 %o
+MimeType=application/x-deckflow;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.openxmlformats-officedocument.presentationml.template;application/vnd.openxmlformats-officedocument.presentationml.slideshow;application/vnd.ms-powerpoint;application/vnd.ms-powerpoint.presentation.macroEnabled.12;application/vnd.ms-powerpoint.template.macroEnabled.12;application/vnd.ms-powerpoint.slideshow.macroEnabled.12;
