@@ -316,6 +316,7 @@ impl SlideApp {
         self.keyboard(&ctx);
         self.sync_backstage();
         ribbon::title_bar(self, ui);
+        crate::window_frame::show(&ctx, theme::Tokens::bar_color(&ctx), ribbon::TITLE_H);
         if self.backstage.is_none() && self.session.active().is_some() {
             ribbon::show(self, ui);
             status::status_bar(self, ui);

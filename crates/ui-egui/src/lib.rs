@@ -511,3 +511,4 @@ mod host_save_tests;
 
 #[cfg(test)]
 mod tests;
+pub mod window_frame;

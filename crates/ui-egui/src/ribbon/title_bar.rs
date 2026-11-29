@@ -30,6 +30,14 @@ pub(super) fn title_geometry(integrated: bool) -> (f32, f32, f32) {
 
 /// The window's title row: traffic-light space, quick access, centred title, actions.
 pub fn title_bar(app: &mut SlideApp, ui: &mut Ui) {
+    // Everything in the bar is drawn white on the bar's colour.
+    let bar = Tokens::bar_color(ui.ctx());
+    ui.ctx().data_mut(|d| d.insert_temp(Tokens::bar_key(), bar));
+    title_bar_inner(app, ui);
+    ui.ctx().data_mut(|d| d.remove_temp::<egui::Color32>(Tokens::bar_key()));
+}
+
+fn title_bar_inner(app: &mut SlideApp, ui: &mut Ui) {
     let t = Tokens::get(ui.ctx());
     let (height, left, control_h) = title_geometry(app.integrated_titlebar);
     egui::Panel::top("title_bar").exact_size(height).frame(egui::Frame::NONE.fill(t.chrome)).show(ui, |ui| {
@@ -60,7 +68,7 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut Ui) {
         // Right side.
         let mut right = ui.new_child(
             egui::UiBuilder::new()
-                .max_rect(Rect::from_min_max(pos2(rect.max.x - 320.0, rect.min.y), pos2(rect.max.x - 10.0, rect.max.y)))
+                .max_rect(Rect::from_min_max(pos2(rect.max.x - 320.0 - crate::window_frame::reserved_width(), rect.min.y), pos2(rect.max.x - 10.0 - crate::window_frame::reserved_width(), rect.max.y)))
                 .layout(egui::Layout::right_to_left(egui::Align::Center)),
         );
         right.spacing_mut().item_spacing.x = 6.0;

@@ -124,7 +124,40 @@ impl Tokens {
         }
     }
     pub fn get(ctx: &egui::Context) -> Self {
-        if ctx.global_style().visuals.dark_mode { Self::dark() } else { Self::light() }
+        let base = if ctx.global_style().visuals.dark_mode { Self::dark() } else { Self::light() };
+        match ctx.data(|d| d.get_temp::<Color32>(Self::bar_key())) {
+            Some(bar) => base.on_bar(bar),
+            None => base,
+        }
+    }
+
+    /// The colour of the merged title bar: PowerPoint's orange-red, deeper in the dark theme.
+    pub fn bar_color(ctx: &egui::Context) -> Color32 {
+        if ctx.global_style().visuals.dark_mode { Color32::from_rgb(0x9E, 0x34, 0x18) } else { Color32::from_rgb(0xC4, 0x3E, 0x1C) }
+    }
+
+    /// The `ctx.data` key that marks drawing on the coloured title bar.
+    pub fn bar_key() -> egui::Id {
+        egui::Id::new("title_bar_tint")
+    }
+
+    /// These tokens for controls drawn on the coloured title bar `bar`: white text and icons, a
+    /// white button, and a lightened search field.
+    pub fn on_bar(mut self, bar: Color32) -> Self {
+        let white = Color32::WHITE;
+        self.chrome = bar;
+        self.text = white;
+        self.text_dim = white.gamma_multiply(0.9);
+        self.text_faint = white.gamma_multiply(0.6);
+        self.accent = white;
+        self.accent_text = bar;
+        self.border = bar.lerp_to_gamma(white, 0.4);
+        self.control = bar.lerp_to_gamma(white, 0.16);
+        self.control_hover = bar.lerp_to_gamma(white, 0.28);
+        self.control_pressed = bar.lerp_to_gamma(white, 0.4);
+        self.hover = Color32::from_white_alpha(36);
+        self.pressed = Color32::from_white_alpha(64);
+        self
     }
 }
 

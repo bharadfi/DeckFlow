@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.1
+
+### Changed
+- One title bar: the window's title bar and the app's own title row are merged into a single row, orange-red like PowerPoint, with the document name shown once in the middle and the minimize, maximize and close buttons at the right. Set `DECKFLOW_TITLEBAR=system` to bring back the system title bar.
+
 ## 0.20.0
 
 First release of **DeckFlow** by FBH, built on DeckCraft 0.20.0.

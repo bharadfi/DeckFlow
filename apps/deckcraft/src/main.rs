@@ -346,12 +346,14 @@ fn main() -> eframe::Result {
             }
         }
     }
+    deckcraft_ui_egui::window_frame::set_app_drawn(deckcraft_ui_egui::window_frame::decide("DECKFLOW_TITLEBAR") && !cfg!(target_os = "macos"));
     let mut options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(deckcraft_ui_egui::os_window::name_for(deckcraft_ui_egui::os_window::identity()))
             .with_inner_size([1440.0, 900.0])
             .with_min_inner_size([900.0, 560.0])
             .with_drag_and_drop(true)
+            .with_decorations(!deckcraft_ui_egui::window_frame::app_drawn())
             .with_fullsize_content_view(true)
             .with_titlebar_shown(false)
             .with_title_shown(false),
