@@ -14,6 +14,7 @@
     <Icon Id="DeckflowIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="DeckflowIcon.ico" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/bharadfi/DeckFlow" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/bharadfi/DeckFlow" />
     <Property Id="ARPHELPLINK" Value="https://github.com/bharadfi/DeckFlow/issues" />
 
