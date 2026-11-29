@@ -1,0 +1,117 @@
+{
+  "id": "deckflow",
+  "name": "DeckFlow",
+  "upgradeCode": "821A0A89-9956-50CD-A8E4-AB996ED94953",
+  "sources": [
+    "deckflow.wxs"
+  ],
+  "icon": "assets/app-icon/deckflow.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "deckcraft-cli.exe",
+    "deckflow.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe",
+      "FriendlyAppName",
+      "DeckFlow"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\shell\\open\\command",
+      "",
+      "\"[#DeckflowExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".deckcraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".pptx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".potx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".ppsx",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".pptm",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".potm",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\deckflow.exe\\SupportedTypes",
+      ".ppsm",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pptx\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.potx\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ppsx\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pptm\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.potm\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.ppsm\\OpenWithProgids",
+      "DeckFlow.Presentation",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\deckflow.exe",
+      "",
+      "[#DeckflowExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}
