@@ -53,7 +53,7 @@ fn main() {
         .set("ProductName", if nightly { "DeckFlow Nightly" } else { "DeckFlow" })
         .set("FileDescription", if nightly { "DeckFlow Nightly presentations" } else { "DeckFlow presentations" })
         .set("CompanyName", "FBH")
-        .set("LegalCopyright", "Copyright (c) FBH. Based on DeckCraft, Copyright (c) the DeckCraft authors. MIT OR Apache-2.0.")
+        .set("LegalCopyright", "Copyright (c) FBH. Based on DeckFlow, Copyright (c) the DeckFlow authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "deckflow.exe")
         .set("InternalName", "deckflow");
     if nightly {

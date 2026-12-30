@@ -1,6 +1,6 @@
 # Building DeckFlow (FBH build)
 
-This repository is the whole source of DeckFlow, based on DeckCraft 0.20.0. Clone it and you can build,
+This repository is the whole source of DeckFlow, based on DeckCraft 0.21.0. Clone it and you can build,
 test and package it again. Nothing else from the original working machine is needed except the
 signing certificate, which is deliberately **not** stored here.
 

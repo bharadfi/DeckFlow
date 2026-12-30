@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0
+
+### Changed
+- Updated to DeckCraft 0.21.0. DeckFlow changes are kept; the title bar is now the new interface's own, in DeckFlow colours.
+
 ## 0.20.1
 
 ### Changed
